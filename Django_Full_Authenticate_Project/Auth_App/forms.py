@@ -1,5 +1,5 @@
-from django.forms import forms
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django import forms
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm, SetPasswordForm, PasswordResetForm
 from django.contrib.auth.models import User
 
 
@@ -72,7 +72,6 @@ class UserLoginForm(AuthenticationForm):
 
 
 
-'''
 class ResetPasswordForm(PasswordResetForm):
     class Meta:
         model = User
@@ -88,21 +87,20 @@ class ResetPasswordForm(PasswordResetForm):
 
 
 
-class ResetPasswordConfirmForm(SetPasswordForm):
-    class Meta:
-        model = User
-        fields = ['new_password1', 'new_password2']
+class CustomSetPasswordForm(SetPasswordForm):
+    new_password1 = forms.CharField(
+        label="New Password",
+        widget=forms.PasswordInput(attrs={'class': 'form-control'})
+    )
+    new_password2 = forms.CharField(
+        label="Confirm Password",
+        widget=forms.PasswordInput(attrs={'class': 'form-control'})
+    )
 
-    def __init__(self, *args, **kwargs):
-        super(ResetPasswordConfirmForm, self).__init__(*args, **kwargs)
-        self.fields['new_password1'].widget.attrs.update({
-            'class': 'form-control',
-            'placeholder': 'New Password',
-            'required': 'True'
-        })
-        self.fields['new_password2'].widget.attrs.update({
-            'class': 'form-control',
-            'placeholder': 'Retype New Password',
-            'required': 'True'
-        })
-'''
+
+
+
+class ChangePasswordForm(forms.Form):
+    old_password = forms.CharField(widget=forms.PasswordInput)
+    new_password = forms.CharField(widget=forms.PasswordInput)
+    confirm_password = forms.CharField(widget=forms.PasswordInput)

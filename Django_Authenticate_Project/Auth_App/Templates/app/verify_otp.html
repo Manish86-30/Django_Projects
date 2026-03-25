@@ -3,27 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verify_OTP</title>
+    <title>Verify OTP</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: #fff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 350px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .message {
+            background: #ffe6e6;
+            color: #b30000;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #667eea;
+            border: none;
+            color: white;
+            font-size: 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .info {
+            font-size: 13px;
+            color: #666;
+            margin-top: 10px;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Verify OTP</h1>
+
+<div class="card">
+    <h1>🔐 Verify OTP</h1>
+
+    <!-- Messages -->
     {% if messages %}
-      {% for message in messages %}
-        <h2 style="color: #b22222;">{{message}}</h2>
-      {% endfor %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
     {% endif %}
+
+    <!-- Form -->
     <form method="POST">
         {% csrf_token %}
-        <input type="text" name="username" placeholder="Username" required><br>
-        <input type="text" name="otp" placeholder="Enter OTP" required><br>
-        <button type="submit">Verify</button>
+
+        <input type="text" name="username" placeholder="Enter Username" required>
+
+        <input type="text" name="otp" placeholder="Enter OTP" required>
+
+        <button type="submit">Verify OTP</button>
     </form>
+
+    <div class="info">
+        Didn’t receive OTP? Request again.
+    </div>
+</div>
+
 </body>
 </html>
-
-
-
-
-
-
-

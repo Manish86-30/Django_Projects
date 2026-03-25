@@ -57,7 +57,6 @@ def delete_data(request, id):
     return redirect("read")
 
 
-
 def delete_all(request):
     if request.method == "POST":
         Employee.objects.all().delete()

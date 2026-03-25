@@ -1,0 +1,33 @@
+{% extends 'library/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow border-0">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">↩ Return Book</h5>
+            </div>
+
+            <div class="card-body">
+                <p class="mb-3">
+                    Are you sure you want to mark the book 
+                    <strong>{{ issue.book.title }}</strong> 
+                    as returned by <strong>{{ issue.member.name }}</strong>?
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'issued_books_list' %}" class="btn btn-secondary">
+                            ⬅ Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            ✅ Confirm Return
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

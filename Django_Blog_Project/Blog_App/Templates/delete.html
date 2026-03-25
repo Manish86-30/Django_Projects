@@ -2,19 +2,64 @@
 
 {% block title %} Delete Post {% endblock title %}
 
-
 {% block content %}
-
-<h1>Delete Post</h1>
-<br>
-<div class="form-group">
-<form action="" method="POST">
-    {% csrf_token %}
-    <strong>Are You Sure!!  :-  {{post.Title}}</strong>
-    <br>
-    <br>
-    <button class="btn btn-dark">Delete Post</button>
-</form>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-danger">
+                <div class="card-header bg-danger text-white text-center">
+                    <h2>Delete Post</h2>
+                </div>
+                <div class="card-body text-center">
+                    <p class="lead">
+                        Are you sure you want to delete this post?
+                    </p>
+                    <h5 class="mb-4 text-dark"><strong>{{ post.Title }}</strong></h5>
+                    <form action="" method="POST">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-block">Delete Post</button>
+                        <a href="{% url 'home' %}" class="btn btn-secondary btn-block mt-2">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
+<style>
+/* Card styling */
+.card {
+    border-radius: 0.5rem;
+}
+
+/* Buttons */
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-danger:hover {
+    background-color: #a71d2a;
+    border-color: #a71d2a;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    transition: 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #5a6268;
+}
+
+/* Text styling */
+.lead {
+    font-size: 1.2rem;
+    color: #333;
+}
+</style>
 {% endblock content %}

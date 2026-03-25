@@ -1,19 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{page}}</title>
+    <title>{{ page }}</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f5f7fb;
+            color:#333;
+        }
+
+        /* Navbar */
+        .navbar{
+            background:#2c3e50;
+            padding:15px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .navbar h2{
+            color:white;
+        }
+
+        .navbar a{
+            color:white;
+            text-decoration:none;
+            margin-left:20px;
+            font-size:15px;
+        }
+
+        .navbar a:hover{
+            text-decoration:underline;
+        }
+
+        /* Main container */
+        .container{
+            max-width:1100px;
+            margin:40px auto;
+            background:white;
+            padding:30px;
+            border-radius:8px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        /* Buttons */
+        .btn{
+            padding:10px 18px;
+            background:#3498db;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:14px;
+        }
+
+        .btn:hover{
+            background:#2980b9;
+        }
+
+        /* Forms */
+        input, select, textarea{
+            width:100%;
+            padding:10px;
+            margin-top:8px;
+            margin-bottom:15px;
+            border:1px solid #ddd;
+            border-radius:5px;
+        }
+
+        label{
+            font-weight:600;
+        }
+
+        /* Footer */
+        .footer{
+            text-align:center;
+            padding:20px;
+            margin-top:40px;
+            color:#777;
+        }
+
+        @media(max-width:768px){
+            .navbar{
+                flex-direction:column;
+                gap:10px;
+            }
+
+            .container{
+                margin:20px;
+            }
+        }
+    </style>
+
 </head>
+
 <body>
 
-    {% block start %}
-    {% endblock %}
+    <div class="navbar">
+        <h2>Django App</h2>
+        <div>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        {% block start %}
+        {% endblock %}
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Django Project</p>
+    </div>
 
     <script>
-        console.log('Hey Django')
+        console.log('Hey Django');
     </script>
-</body>
 
+</body>
 </html>

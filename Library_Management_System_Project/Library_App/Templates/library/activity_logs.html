@@ -1,0 +1,96 @@
+{% extends 'library/base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold">🧾 Activity Logs</h4>
+    <a href="{% url 'home' %}" class="btn btn-secondary">
+        ⬅ Back to Dashboard
+    </a>
+</div>
+
+<div class="stat-card">
+    <table class="table table-hover align-middle shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>User</th>
+                <th>Action</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in page_obj %}
+            <tr>
+                <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+                <td>{{ log.user.username }}</td>
+                <td>{{ log.action }}</td>
+                <td class="log-time" data-utc="{{ log.created_at|date:'c' }}"></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="text-center text-muted">
+                    No activity logs found
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Pagination Controls -->
+<nav aria-label="Page navigation" class="mt-3">
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">⬅ Previous</a>
+            </li>
+        {% else %}
+            <li class="page-item disabled">
+                <span class="page-link">⬅ Previous</span>
+            </li>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+            {% if page_obj.number == num %}
+                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+            {% elif num > page_obj.number|add:-3 and num < page_obj.number|add:3 %}
+                <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next ➡</a>
+            </li>
+        {% else %}
+            <li class="page-item disabled">
+                <span class="page-link">Next ➡</span>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+
+<!-- JS: Convert UTC timestamps to Desktop Local Time -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const logTimes = document.querySelectorAll('.log-time');
+
+    logTimes.forEach(td => {
+        const utcTime = td.dataset.utc;
+        if (utcTime) {
+            const localTime = new Date(utcTime);
+            td.textContent = localTime.toLocaleString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+    });
+});
+</script>
+
+{% endblock %}

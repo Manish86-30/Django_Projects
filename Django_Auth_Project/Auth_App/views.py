@@ -4,6 +4,7 @@ from .models import Employee_Data
 from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.utils.decorators import method_decorator
+from django.contrib.auth import authenticate
 from django.views import View
 from django.contrib.auth.hashers import check_password, make_password
 from .models import Employee_Data
@@ -13,7 +14,10 @@ from django.contrib.auth import update_session_auth_hash
 
 
 def Home_Page(request):
+    if 'id' not in request.session:
+        return redirect('login')
     return render(request, 'app/home.html')
+
 
 
 def Register_Page(request):
@@ -47,6 +51,7 @@ def Register_Page(request):
     return render(request, 'app/register.html')
 
 
+
 def Login_Page(request):
     if request.method == 'POST':
         email = request.POST['email']
@@ -70,7 +75,7 @@ def Login_Page(request):
 
             
             messages.success(request, f"Welcome back, {user.First_Name}!")
-            return redirect('home')
+            return redirect('/')
         else:
             messages.error(request, "Incorrect password")
             return redirect('login')
@@ -79,9 +84,11 @@ def Login_Page(request):
     return render(request, "app/login.html")
         
 
+
 def Logout_Page(request):
     logout(request)
     return redirect('login')
+
 
 
 def change_password(request):

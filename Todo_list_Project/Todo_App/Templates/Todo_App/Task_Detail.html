@@ -1,1 +1,22 @@
-<h1>Task: {{task}}</h1>
+<h1 class="task-title-header">Task: {{ task }}</h1>
+
+<style>
+/* Task Header Styling */
+.task-title-header {
+    font-family: 'Raleway', sans-serif; /* matches your main heading font */
+    font-size: 28px;                    /* larger, but not too big */
+    font-weight: 700;                    /* bold for emphasis */
+    color: #EB796F;                      /* primary gradient color from your theme */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1); /* subtle shadow for depth */
+    margin: 20px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #EEA390;   /* subtle underline to separate header */
+}
+
+/* Responsive adjustment */
+@media screen and (max-width: 480px) {
+    .task-title-header {
+        font-size: 22px;
+    }
+}
+</style>

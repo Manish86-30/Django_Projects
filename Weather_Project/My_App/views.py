@@ -4,6 +4,7 @@ import requests
 import datetime
 
 
+
 def home(request):
     weather_data = {}
     if 'city' in request.GET:

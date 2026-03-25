@@ -1,60 +1,72 @@
-{% extends 'Todo_App/main.html' %} {% block content %}
+{% extends 'Todo_App/main.html' %}
+
+
+{% block content %}
 
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
-<div class="header-bar">
+
+
+<!-- Header -->
+<div class="header-bar task-header">
     <div>
-        <h1>Hello {{request.user|title}}</h1>
-        <h3 style="margin:0">You have <i>{{count}}</i> incomplete task{{ count|pluralize:"s" }}</h3>
+        <h1>Hello {{ request.user|title }}</h1>
+        <h3>You have <i>{{ count }}</i> incomplete task{{ count|pluralize:"s" }}</h3>
     </div>
 
     {% if request.user.is_authenticated %}
-    <a href="{% url 'logout' %}">Logout</a> {% else %}
-    <a href="{% url 'login' %}">Login</a> {% endif %}
+        <a href="{% url 'logout' %}" class="auth-link">Logout</a>
+    {% else %}
+        <a href="{% url 'login' %}" class="auth-link">Login</a>
+    {% endif %}
 </div>
 
-
+<!-- Search and Add -->
 <div id="search-add-wrapper">
-    <form method="GET" style="display: flex;">
-        <input type='text' name='search-area' placeholder="Search your task" value="{{search_input}}">
-        <input class="button" type="submit" value='Search'>
+    <form method="GET">
+        <input type="text" name="search-area" placeholder="Search your task" value="{{ search_input }}" class="form-input">
+        <button type="submit" class="button">Search</button>
     </form>
     {% if tasks|length > 0 %}
-    <a id="add-link" href="{% url 'task-create' %}">&#x2b;</a>
+        <a id="add-link" href="{% url 'task-create' %}">&#x2b;</a>
     {% endif %}
 </div>
 
 
-<!-- Hidden form. Form submits new item positions -->
+<!-- Hidden Reorder Form -->
 <form style="display: none;" id="reorderForm" method="post" action="{% url 'task-reorder' %}">
     {% csrf_token %}
     <input type="hidden" id="positionInput" name="position">
 </form>
 
 
+<!-- Task List -->
 <div id="tasklist" class="task-items-wrapper">
     {% for task in tasks %}
-    <div class="task-wrapper" data-position="{{task.pk}}">
-        <div class="task-title">
-            {% if task.complete %}
-            <div class="task-complete-icon"></div>
-            <i><s><a href="{% url 'task-update' task.id %}">{{task}}</a></s></i> {% else %}
-            <div class="task-incomplete-icon"></div>
-            <a href="{% url 'task-update' task.id %}">{{task}}</a> {% endif %}
+        <div class="task-wrapper" data-position="{{ task.pk }}">
+            <div class="task-title">
+                {% if task.complete %}
+                    <div class="task-complete-icon"></div>
+                    <i><s><a href="{% url 'task-update' task.id %}">{{ task }}</a></s></i>
+                {% else %}
+                    <div class="task-incomplete-icon"></div>
+                    <a href="{% url 'task-update' task.id %}">{{ task }}</a>
+                {% endif %}
+            </div>
+            <div class="task-controls">
+                <a class="delete-link" href="{% url 'task-delete' task.id %}">&#215;</a>
+                <span class="handle">☰</span>
+            </div>
         </div>
-        <div class="task-controls">
-            <a class="delete-link" href="{% url 'task-delete' task.id %}">&#215;</a>
-            <span class="handle">&nbsp;&#10247;</span>
-        </div>
-    </div>
-
     {% empty %}
-    <div style="text-align: center; padding-bottom: 10px; line-height: 1em;">
-        <h3>No new tasks are created.</h3>
-        <h3>Create a <a style="text-decoration: none; color: #e53935;" href="{% url 'task-create' %}">New task</a> ! </h3>
-    </div>
+        <div class="no-tasks">
+            <h3>No tasks created yet.</h3>
+            <h3>Create a <a href="{% url 'task-create' %}">New Task</a>!</h3>
+        </div>
     {% endfor %}
 </div>
 
+
+<!-- SortableJS Script -->
 <script>
     var taskList = document.getElementById("tasklist");
     var reorderForm = document.getElementById("reorderForm");
@@ -64,7 +76,6 @@
         handle: '.handle',
         ghostClass: 'dropArea',
         chosenClass: 'selectedTask',
-
     });
 
     function reordering() {
@@ -73,12 +84,224 @@
         for (let row of rows) {
             pos.push(row.dataset.position);
         }
-        console.log(pos.join(","))
         positionInput.value = pos.join(',');
         reorderForm.submit();
     }
 
-    document.ondrop = reordering
+    document.ondrop = reordering;
 </script>
+
+<style>
+/* Header */
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    background: linear-gradient(90deg, #EEA390 0%, #EB796F 100%);
+    color: #fff;
+    border-radius: 8px 8px 0 0;
+}
+
+.task-header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.task-header h3 {
+    margin: 4px 0 0 0;
+    font-weight: 400;
+    font-size: 16px;
+}
+
+.auth-link {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-link:hover {
+    color: #f7e1de;
+}
+
+/* Search & Add */
+#search-add-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    background-color: #fff;
+    border-bottom: 1px solid #dfe4ea;
+}
+
+#add-link {
+    font-size: 36px;
+    color: #EB796F;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+#add-link:hover {
+    transform: scale(1.1);
+}
+
+/* Form Inputs */
+.form-input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-input:focus {
+    border-color: #EB796F;
+    box-shadow: 0 0 5px rgba(235,121,111,0.3);
+    outline: none;
+}
+
+/* Task Items */
+.task-items-wrapper {
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 0 0 8px 8px;
+}
+
+.task-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    margin-bottom: 10px;
+    padding: 15px 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.task-wrapper:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.task-title a {
+    text-decoration: none;
+    color: #4b5156;
+}
+
+.task-title i s a {
+    color: #a1a1a1;
+}
+
+.task-complete-icon,
+.task-incomplete-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-right: 10px;
+}
+
+.task-complete-icon {
+    background-color: #69C069;
+}
+
+.task-incomplete-icon {
+    background-color: #DADA DA;
+}
+
+.task-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.delete-link {
+    color: #cf4949;
+    font-size: 20px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.delete-link:hover {
+    color: #e53935;
+}
+
+.handle {
+    cursor: grab;
+    font-size: 20px;
+}
+
+.dropArea {
+    background-color: #f1f2f6;
+    border: 1px dashed #ced6e0;
+}
+
+.selectedTask {
+    opacity: 0.6;
+}
+
+/* No Tasks */
+.no-tasks {
+    text-align: center;
+    padding: 30px 0;
+    font-size: 16px;
+}
+
+.no-tasks a {
+    color: #e53935;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.no-tasks a:hover {
+    text-decoration: underline;
+}
+
+/* Buttons */
+.button {
+    padding: 10px 15px;
+    border-radius: 6px;
+    border: 1px solid #757575;
+    background-color: #fff;
+    color: #EB796F;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(235,121,111,0.3);
+}
+
+/* Responsive */
+@media screen and (max-width: 480px) {
+    .task-header h1 {
+        font-size: 22px;
+    }
+
+    .task-header h3 {
+        font-size: 14px;
+    }
+
+    #search-add-wrapper {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .task-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .task-controls {
+        align-self: flex-end;
+    }
+}
+</style>
 
 {% endblock content %}

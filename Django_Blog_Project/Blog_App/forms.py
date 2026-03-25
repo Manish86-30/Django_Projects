@@ -31,3 +31,12 @@ class UserAdminForm(UserChangeForm):
         model = User
         fields = ['username', 'first_name', 'last_name', 'email']
         labels = {'email': 'Email'}
+
+
+
+
+
+class EmployeePasswordChangeForm(forms.Form):
+    old_password = forms.CharField(widget=forms.PasswordInput, label="Old Password")
+    new_password = forms.CharField(widget=forms.PasswordInput, label="New Password")
+    confirm_password = forms.CharField(widget=forms.PasswordInput, label="Confirm Password")

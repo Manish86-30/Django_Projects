@@ -2,6 +2,8 @@ from django.contrib import admin
 from django.urls import path
 from .import views
 
+
+
 urlpatterns = [
     path('logout/', views.custom_logout, name="logout"),
     path('pdf/', views.pdf , name='pdf'),

@@ -1,0 +1,285 @@
+{% load tz %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Management System</title>
+
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --text: #212529;
+            --sidebar: #1e1e2f;
+            --accent: #ffc107;
+        }
+
+        [data-theme="dark"] {
+            --bg: #121212;
+            --card: #1f1f1f;
+            --text: #f1f1f1;
+            --sidebar: #000;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: var(--sidebar);
+            padding: 20px;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .sidebar h4 {
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            color: #ddd;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .sidebar a i {
+            margin-right: 8px;
+        }
+
+        .sidebar a:hover {
+            background: var(--accent);
+            color: #000;
+            transform: translateX(6px);
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 260px;
+            padding: 25px;
+            min-height: calc(100vh - 140px);
+            animation: fadeSlide 0.4s ease-in-out;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* TOPBAR */
+        .topbar {
+            background: var(--card);
+            padding: 14px 20px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            margin-bottom: 25px;
+        }
+
+        .toggle-btn {
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* CARDS */
+        .stat-card {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* ALERTS */
+        .alert {
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--card);
+            color: var(--text);
+            padding: 16px 25px;
+            border-radius: 16px;
+            box-shadow: 0 -6px 20px rgba(0,0,0,0.12);
+            font-size: 0.9rem;
+            margin: 20px;
+        }
+
+        .footer i {
+            color: var(--accent);
+        }
+
+        /* MOBILE */
+        @media (max-width: 992px) {
+            .sidebar {
+                left: -260px;
+            }
+            .sidebar.show {
+                left: 0;
+            }
+            .main {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <h4>📚 LibraryMS</h4>
+
+    <a href="{% url 'home' %}">
+        <i class="bi bi-speedometer2"></i> Dashboard
+    </a>
+
+    <a href="{% url 'book_list' %}">
+        <i class="bi bi-book"></i> Books
+    </a>
+
+    <a href="{% url 'member_list' %}">
+        <i class="bi bi-people"></i> Members
+    </a>
+
+    <a href="{% url 'issued_books_list' %}">
+        <i class="bi bi-journal-check"></i> Issued Books
+    </a>
+
+    <a href="{% url 'issue_book' %}">
+        <i class="bi bi-arrow-up-right-square"></i> Issue Book
+    </a>
+
+    <a href="{% url 'activity_logs' %}">
+        <i class="bi bi-clock-history"></i> Activity Logs
+    </a>
+
+    <hr class="text-light">
+
+    <a href="{% url 'password' %}">
+        <i class="bi bi-box-arrow-right"></i> Password
+    </a>
+
+    <a href="{% url 'logout' %}">
+        <i class="bi bi-box-arrow-right"></i> Logout
+    </a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <div class="d-flex align-items-center gap-3">
+            <button class="btn btn-warning d-lg-none" onclick="toggleSidebar()">
+                <i class="bi bi-list"></i>
+            </button>
+            <h5 class="fw-bold mb-0">Admin Dashboard</h5>
+        </div>
+
+        <i class="bi bi-moon-fill toggle-btn" onclick="toggleTheme()"></i>
+    </div>
+
+    <!-- MESSAGES -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success message {{ message.tags }} alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+    <!-- FOOTER -->
+<footer class="footer text-center text-md-start">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-2 mb-md-0">
+                © {{ now|date:"Y" }} <strong>LibraryMS</strong>. All rights reserved.
+            </div>
+            <div class="col-md-6 text-md-end">
+                <span class="me-3">
+                    <i class="bi bi-code-slash"></i> Django
+                </span>
+                <span>
+                    <i class="bi bi-shield-lock"></i> Secure Admin
+                </span>
+            </div>
+        </div>
+    </div>
+</footer>
+</div>
+
+
+
+<!-- JS -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const savedTheme = localStorage.getItem("theme") || "light";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+        updateToggleIcon(savedTheme);
+    });
+
+    function toggleTheme() {
+        const html = document.documentElement;
+        const newTheme = html.getAttribute("data-theme") === "light" ? "dark" : "light";
+        html.setAttribute("data-theme", newTheme);
+        localStorage.setItem("theme", newTheme);
+        updateToggleIcon(newTheme);
+    }
+
+    function updateToggleIcon(theme) {
+        const icon = document.querySelector(".toggle-btn");
+        if (!icon) return;
+        icon.className = theme === "light"
+            ? "bi bi-moon-fill toggle-btn"
+            : "bi bi-sun-fill toggle-btn";
+    }
+
+    function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("show");
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+setTimeout(() => {
+    document.getElementById("message").style.display = "none";
+}, 3000);
+</script>
+
+</body>
+</html>

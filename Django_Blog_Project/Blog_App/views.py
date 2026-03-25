@@ -7,12 +7,21 @@ from django.contrib.auth.forms import UserCreationForm, AuthenticationForm, User
 from django.contrib.auth import login, logout, authenticate
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView, TemplateView
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.decorators import login_required
+from django.conf import settings
+from django.core.paginator import Paginator
+from django.contrib import messages
+from .forms import EmployeePasswordChangeForm
+
+
 
 
 class homeview(ListView):
     model = Post
     template_name = 'home.html'
     ordering = ['-Post_Date']
+    context_object_name = 'posts'
+    paginate_by = 5
 
 
 class articleview(DetailView):
@@ -32,6 +41,7 @@ class Update_view(UpdateView):
     form_class = PostForm
     template_name = 'update.html'
     #fields = '__all__'
+
 
 class Delete_view(DeleteView):
     model = Post
@@ -100,15 +110,53 @@ class User_dashboard(generic.View):
         return render(request, 'dashboard.html', {'name':request.user, 'form':form, 'users':users})
     
 
-
-class TaskList(LoginRequiredMixin, ListView):
+class TaskList(ListView):
     model = Post
     context_object_name = 'tasks'
     template_name = 'home.html'
-
+    paginate_by = 5
+    ordering = ['-id']
+    
     def get_queryset(self):
         queryset = super().get_queryset()
         query = self.request.GET.get('q')
+        
         if query:
-            queryset = queryset.filter(title__icontains=query)
+            queryset = queryset.filter(Title__icontains=query)
+            
         return queryset
+
+
+
+# Password Change
+
+def change_password(request):
+    if not request.user.is_authenticated:
+        messages.error(request, "You must be logged in")
+        return redirect("login")
+
+    if request.method == "POST":
+        old_password = request.POST.get('old_password')
+        new_password = request.POST.get('new_password')
+        confirm_password = request.POST.get('confirm_password')
+
+        user = request.user  # ✅ correct way
+
+        # ✅ Check old password (hashed)
+        if not user.check_password(old_password):
+            messages.error(request, "Old password is incorrect")
+            return redirect("change_password")
+
+        # ✅ Check new passwords match
+        if new_password != confirm_password:
+            messages.error(request, "New passwords do not match")
+            return redirect("change_password")
+
+        # ✅ Set new password (hashed)
+        user.set_password(new_password)
+        user.save()
+
+        messages.success(request, "Password updated successfully")
+        return redirect("login")
+
+    return render(request, "change_password.html")

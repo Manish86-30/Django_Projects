@@ -1,45 +1,151 @@
 <!DOCTYPE html>
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>Show Data</title>
-        <meta name="description" content="">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="">
-    </head>
-    <body>
-        <h1>Welcome To The Employee Data</h1>
-      
-        <table border='1'>
-            <tr>
-                <th>ID</th>
-                <th>First_Name</th>
-                <th>Last_Name</th>
-                <th>Email</th>
-                <th>Mobile</th>
-                <th>Address</th>
-                <th>City</th>
-                <th>State</th>
-                <th>Pincode</th>
-            </tr>
-            <tr>
-                <td>{{request.session.id}}</td>
-                <td>{{request.session.First_Name}}</td>
-                <td>{{request.session.Last_Name}}</td>
-                <td>{{request.session.Email}}</td>
-                <td>{{request.session.Mobile}}</td>
-                <td>{{request.session.Address}}</td>
-                <td>{{request.session.City}}</td>
-                <td>{{request.session.State}}</td>
-                <td>{{request.session.Pincode}}</td>
-            </tr>
-        </table>
-        <br>
-        <br>
-        <button><a href="{% url 'logout' %}">Logout</a></button>
-        <div class="text">
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Employee Data</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th {
+            background: #007bff;
+            color: white;
+            padding: 10px;
+        }
+
+        table td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:hover {
+            background: #f1f1f1;
+        }
+
+        .not-logged {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .not-logged a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        .actions {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #dc3545;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #c82333;
+        }
+
+        .reset {
+            margin-top: 15px;
+        }
+
+        .reset a {
+            color: #28a745;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .reset a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Employee Data</h1>
+
+    {% if request.session.id %}
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Address</th>
+            <th>City</th>
+            <th>State</th>
+            <th>Pincode</th>
+        </tr>
+        <tr>
+            <td>{{ request.session.id }}</td>
+            <td>{{ request.session.First_Name }}</td>
+            <td>{{ request.session.Last_Name }}</td>
+            <td>{{ request.session.Email }}</td>
+            <td>{{ request.session.Mobile }}</td>
+            <td>{{ request.session.Address }}</td>
+            <td>{{ request.session.City }}</td>
+            <td>{{ request.session.State }}</td>
+            <td>{{ request.session.Pincode }}</td>
+        </tr>
+    </table>
+    {% else %}
+        <div class="not-logged">
+            <h3>You are not logged in</h3>
+            <a href="{% url 'login' %}">Login</a>
+        </div>
+    {% endif %}
+
+    <div class="actions">
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+
+        <div class="reset">
             <h3>Forgot Password? <a href="{% url 'change' %}">Reset</a></h3>
         </div>
-        <script src="" async defer></script>
-    </body>
+    </div>
+
+</div>
+
+</body>
 </html>

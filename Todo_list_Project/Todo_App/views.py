@@ -28,11 +28,12 @@ class CustomLoginView(LoginView):
         return reverse_lazy('tasks')
 
 
+
 class RegisterPage(FormView):
     template_name = 'Todo_App/Register.html'
     form_class = UserCreationForm
     redirect_authenticated_user = True
-    success_url = reverse_lazy('tasks')
+    success_url = reverse_lazy('login')
 
     def form_valid(self, form):
         user = form.save()
@@ -42,7 +43,7 @@ class RegisterPage(FormView):
 
     def get(self, *args, **kwargs):
         if self.request.user.is_authenticated:
-            return redirect('tasks')
+            return redirect('login')
         return super(RegisterPage, self).get(*args, **kwargs)
 
 
@@ -108,6 +109,7 @@ class TaskReorder(View):
 
         return redirect(reverse_lazy('tasks'))
     
+
 
 def logout_page(request):
     logout(request)

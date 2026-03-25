@@ -1,0 +1,90 @@
+{% extends 'library/base.html' %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+
+    <!-- Stats Cards -->
+    <div class="col-md-3">
+        <div class="stat-card text-center">
+            <i class="bi bi-book stat-icon"></i>
+            <h3>{{ total_books }}</h3>
+            <p>Total Books</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card text-center">
+            <i class="bi bi-people stat-icon"></i>
+            <h3>{{ total_members }}</h3>
+            <p>Total Members</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card text-center">
+            <i class="bi bi-journal-arrow-up stat-icon"></i>
+            <h3>{{ issued_books }}</h3>
+            <p>Issued</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card text-center">
+            <i class="bi bi-exclamation-triangle stat-icon"></i>
+            <h3>{{ out_of_stock }}</h3>
+            <p>Out of Stock</p>
+        </div>
+    </div>
+</div>
+
+<!-- Charts -->
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="stat-card">
+            <h6 class="fw-bold">📊 Books Status</h6>
+            <canvas id="bookChart"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="stat-card">
+            <h6 class="fw-bold">📈 Library Overview</h6>
+            <canvas id="overviewChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+new Chart(document.getElementById('bookChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Available', 'Issued'],
+        datasets: [{
+            data: [{{ available_books }}, {{ issued_books }}],
+            backgroundColor: ['#198754', '#ffc107']
+        }]
+    }
+});
+
+new Chart(document.getElementById('overviewChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Books', 'Members', 'Issued'],
+        datasets: [{
+            label: 'Library Data',
+            data: [{{ total_books }}, {{ total_members }}, {{ issued_books }}],
+            backgroundColor: '#0d6efd'
+        }]
+    }
+});
+</script>
+
+
+<script>
+setTimeout(() => {
+    document.getElementById("message").style.display = "none";
+}, 3000);
+</script>
+
+{% endblock %}

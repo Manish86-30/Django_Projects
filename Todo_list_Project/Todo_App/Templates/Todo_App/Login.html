@@ -1,6 +1,92 @@
 {% extends 'Todo_App/main.html' %}
 {% block content %}
 
+<style>
+    /* Page header */
+    .header-bar {
+        text-align: center;
+        margin: 40px 0 20px 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .header-bar h1 {
+        font-size: 2rem;
+        color: #333;
+    }
+
+    /* Card style */
+    .card-body {
+        max-width: 400px;
+        margin: 0 auto;
+        padding: 30px 25px;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        text-align: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Form styling */
+    .card-body form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .card-body input[type="text"],
+    .card-body input[type="email"],
+    .card-body input[type="password"] {
+        padding: 12px 15px;
+        font-size: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+        transition: border-color 0.3s ease, box-shadow 0.2s ease;
+    }
+
+    .card-body input[type="text"]:focus,
+    .card-body input[type="email"]:focus,
+    .card-body input[type="password"]:focus {
+        border-color: #4a90e2;
+        box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+    }
+
+    /* Submit button */
+    .button {
+        background-color: #4a90e2;
+        color: #fff;
+        border: none;
+        padding: 12px 20px;
+        font-size: 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.1s ease;
+    }
+
+    .button:hover {
+        background-color: #357ab8;
+        transform: scale(1.05);
+    }
+
+    /* Register link */
+    .card-body p {
+        margin-top: 20px;
+        font-size: 0.95rem;
+        color: #555;
+    }
+
+    .card-body a {
+        color: #4a90e2;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+
+    .card-body a:hover {
+        color: #357ab8;
+    }
+</style>
+
 <div class="header-bar">
     <h1>Login</h1>
 </div>
@@ -8,7 +94,7 @@
 <div class="card-body">
     <form method="POST">
         {% csrf_token %}
-        {{form.as_p}}
+        {{ form.as_p }}
         <input class="button" type="submit" value="Login">
     </form>
     <p>Don't have an account? <a href="{% url 'register' %}">Register</a></p>

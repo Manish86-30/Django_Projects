@@ -1,73 +1,129 @@
 {% extends "base.html" %}
 {% block start %}
-
 <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
 <style>
-.ok{
-    color: white;
-    text-decoration: none;
-  }
-  .ok:hover{
-    color: white;
-    text-decoration: none;
-  }
- 
+
+body{
+    background:#f4f6f9;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.recipe-card{
+    border-radius:12px;
+}
+
+.recipe-title{
+    font-weight:600;
+}
+
+.table thead{
+    background:#28a745;
+    color:white;
+}
+
+.table tbody tr:hover{
+    background:#f2f2f2;
+}
+
+.action-btn a{
+    margin-right:10px;
+    text-decoration:none;
+}
+
+.generate-btn{
+    margin-bottom:20px;
+}
+
 </style>
 
-<div class="container mt-3 col-6">
-  <br><br>
-    <form class="col-6 mx-auto card p-3 shadow-lg" method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        <h4> Recipe </h4>
-        <hr>
-        <div class="form-group">
-          <label for="exampleInputEmail1">Day-Time </label>
-          <input type="text" name="Day" required>
-        </div>
-        <div class="form-group">
-          <label for="exampleInputEmail1">Recipe </label>
-          <input name="Name" type="text" required>
-         
-          
-         </div>
-        <div class="form-group">
-          <label for="exampleInputPassword1">Description </label>
-          <!-- <input name="description" type="text" rows="10" cols="50" required> -->
+<div class="container mt-5 col-md-8">
 
-          <textarea  name="Description"  type="text" rows="5" cols="30"></textarea>
-        </div>
-        <button type="submit" class="">Add Data</button>
-    </form>
-    <hr>
-    <div class="class mt-5">
-        <form action="" method="POST">
-          <button > <a  href="{% url 'pdf' %}">Generate Plan </a></button>
-        </form>
+<!-- Recipe Form -->
 
-        <table class="table mt-6">
-            <thead>
-                <tr>
-                    <th scope="col">S.No. </th>
-                    <th scope="col">Day-Time </th>
-                    <th scope="col">Recipe Name </th>
-                    <th scope="col">Description </th>
-                    <th scope="col">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for Recipe in recipes %}
-                <tr>
-                    <th scope="row">{{forloop.counter}}</th>
-                    <td>{{Recipe.Day}}</td>
-                    <td> {{Recipe.Name}}</td>
-                    <td>{{Recipe.Description}}</td>
-                    <td>
-                        <a href="/delete_recipe/{{Recipe.id }}" >Delete </a>
-                        <a href="/update_recipe/{{Recipe.id }}">Update </a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+<form class="card recipe-card p-4 shadow-lg" method="post" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<h4 class="recipe-title">🍽 Add Recipe</h4>
+<hr>
+
+<div class="form-group">
+<label>Day-Time</label>
+<input type="text" name="Day" class="form-control" placeholder="Example: Monday Breakfast" required>
+</div>
+
+<div class="form-group">
+<label>Recipe Name</label>
+<input name="Name" type="text" class="form-control" placeholder="Enter recipe name" required>
+</div>
+
+<div class="form-group">
+<label>Description</label>
+<textarea name="Description" class="form-control" rows="4" placeholder="Recipe description"></textarea>
+</div>
+
+<button type="submit" class="btn btn-success btn-block">
+Add Recipe
+</button>
+
+</form>
+
+<hr>
+
+<!-- Generate Plan Button -->
+
+<div class="generate-btn">
+<a href="{% url 'pdf' %}" class="btn btn-danger">
+Generate Meal Plan PDF
+</a>
+</div>
+
+<!-- Recipe Table -->
+
+<div class="card shadow-sm p-3">
+
+<table class="table table-bordered">
+
+<thead>
+<tr>
+<th>S.No.</th>
+<th>Day-Time</th>
+<th>Recipe Name</th>
+<th>Description</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for Recipe in recipes %}
+
+<tr>
+<th>{{forloop.counter}}</th>
+<td>{{Recipe.Day}}</td>
+<td>{{Recipe.Name}}</td>
+<td>{{Recipe.Description}}</td>
+<td class="action-btn">
+
+<a href="/delete_recipe/{{Recipe.id}}" class="btn btn-sm btn-danger">
+Delete
+</a>
+
+<a href="/update_recipe/{{Recipe.id}}" class="btn btn-sm btn-primary">
+Update
+</a>
+
+</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
     {% endblock %}

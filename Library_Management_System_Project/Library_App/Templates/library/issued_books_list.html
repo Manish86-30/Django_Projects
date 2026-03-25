@@ -1,0 +1,78 @@
+{% extends 'library/base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold">📋 Issued Books List</h4>
+
+    <!-- Fixed URL -->
+    <a href="{% url 'issue_book' %}" class="btn btn-primary">
+        ➕ Issue Book
+    </a>
+</div>
+
+<!-- Messages -->
+ <!--
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+    -->
+
+<div class="stat-card">
+    <table class="table table-bordered table-hover shadow-sm align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Book</th>
+                <th>Member</th>
+                <th>Issue Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for issue in issued_books %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ issue.book.title }}</td>
+                <td>{{ issue.member.name }}</td>
+                <td>{{ issue.issue_date }}</td>
+                <td>
+                    {% if issue.returned %}
+                        <span class="badge bg-success">Returned</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Issued</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if not issue.returned %}
+                        <a href="{% url 'return_book' issue.id %}" class="btn btn-sm btn-danger">
+                            ↩ Return
+                        </a>
+                    {% else %}
+                        <span class="text-success fw-semibold">—</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-muted">
+                    No issued books found
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Fixed URL -->
+<a href="{% url 'book_list' %}" class="btn btn-secondary mt-3">
+    ⬅ Back to Books
+</a>
+
+{% endblock %}

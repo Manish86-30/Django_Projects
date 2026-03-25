@@ -1,0 +1,71 @@
+{% extends 'library/base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow border-0">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">📕 Issue Book</h5>
+            </div>
+
+            <div class="card-body">
+
+                <!-- Messages -->
+                 <!--
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                    -->
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <!-- Select Book -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Select Book</label>
+                        <select name="book" class="form-select" required>
+                            <option value="">-- Choose Book --</option>
+                            {% for book in books %}
+                                <option value="{{ book.id }}" {% if book.quantity == 0 %}disabled{% endif %}>
+                                    {{ book.title }} {% if book.quantity == 0 %}(Out of Stock){% else %}(Available: {{ book.quantity }}){% endif %}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Select Member -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Select Member</label>
+                        <select name="member" class="form-select" required>
+                            <option value="">-- Choose Member --</option>
+                            {% for member in members %}
+                                <option value="{{ member.id }}">
+                                    {{ member.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'book_list' %}" class="btn btn-secondary">
+                            ⬅ Back
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            ✅ Issue Book
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

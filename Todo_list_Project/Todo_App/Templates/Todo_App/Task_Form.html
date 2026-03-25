@@ -1,18 +1,107 @@
 {% extends 'Todo_App/main.html' %}
 {% block content %}
 
-<div class="header-bar">
+<!-- Header Bar -->
+<div class="header-bar task-header">
     <a href="{% url 'tasks' %}">&#8592; Back</a>
 </div>
 
-
-<div class="card-body">
+<!-- Form Card -->
+<div class="card-body task-form-card">
     <form method="POST" action="">
         {% csrf_token %}
-        {{form.as_p}}
-        <input class="button" type="submit" value="Submit">
+        {{ form.as_p }}
+        <button type="submit" class="button submit-button">Submit</button>
     </form>
 </div>
 
+<style>
+/* Header Bar */
+.task-header {
+    padding: 15px 20px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(90deg, #EEA390 0%, #EB796F 100%);
+}
+
+.task-header a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.task-header a:hover {
+    color: #f7e1de;
+}
+
+/* Form Card */
+.task-form-card {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 30px 25px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* Form Inputs */
+.card-body form p {
+    margin-bottom: 15px;
+}
+
+.card-body form input[type="text"],
+.card-body form textarea,
+.card-body form select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.card-body form input[type="text"]:focus,
+.card-body form textarea:focus,
+.card-body form select:focus {
+    border-color: #EB796F;
+    box-shadow: 0 0 5px rgba(235,121,111,0.3);
+    outline: none;
+}
+
+/* Submit Button */
+.submit-button {
+    display: inline-block;
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #EEA390 0%, #EB796F 100%);
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 10px;
+}
+
+.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(235,121,111,0.4);
+}
+
+/* Responsive */
+@media screen and (max-width: 480px) {
+    .task-form-card {
+        padding: 20px 15px;
+    }
+
+    .task-header {
+        font-size: 16px;
+        padding: 12px 15px;
+    }
+}
+</style>
 
 {% endblock content %}

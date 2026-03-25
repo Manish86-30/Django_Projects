@@ -1,5 +1,9 @@
 from django.urls import path
 from .import views
+from django.conf.urls.static import static
+from django.contrib.auth import views as auth_views
+
+
 
 
 urlpatterns = [
@@ -12,5 +16,8 @@ urlpatterns = [
     path('logout/', views.User_logout.as_view(), name='logout'),
     path('login/', views.User_login.as_view(), name='login'),
     path('dash/', views.User_dashboard.as_view(), name='dash'),
-    path('', views.TaskList.as_view(), name='tasks'),    
+    path('tasks/', views.TaskList.as_view(), name='tasks'),
+    path('change/', views.change_password, name='change'),
+
 ]
+

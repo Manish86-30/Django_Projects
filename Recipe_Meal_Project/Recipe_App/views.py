@@ -6,6 +6,9 @@ from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 
+
+
+
 @login_required(login_url='/login/')
 def recipe(request):
     if request.method == 'POST':
@@ -43,6 +46,7 @@ def update_recipe(request, id):
         return redirect('/')
 
     return render(request, 'Update_Recipe.html', {'recipe': recipe})
+
 
 @login_required(login_url='/login/')
 def delete_recipe(request, id):
@@ -83,20 +87,24 @@ def register_page(request):
             username = request.POST.get('username')
             password = request.POST.get('password')
             user_obj = User.objects.filter(username=username)
+
             if user_obj.exists():
                 messages.error(request, 'Username is Taken')
                 return redirect('/register/')
+            
             user_obj = User.objects.create(username=username)
             user_obj.set_password(password)
             user_obj.save()
             messages.success(request, 'Account is Created')
             return redirect('/login/')
+        
         except Exception as e:
             messages.error(request, 'Something went wrong')
             return redirect('/register/')
     return render(request, 'Register.html')
 
 
+@login_required(login_url='/login/')
 def custom_logout(request):
     logout(request)
     return redirect('/login/')
@@ -125,4 +133,3 @@ def pdf(request):
         
     context = {'recipe': queryset}
     return render(request, 'Pdf.html', context)
-

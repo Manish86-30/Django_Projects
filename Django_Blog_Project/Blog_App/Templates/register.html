@@ -1,19 +1,66 @@
-
 {% extends "base.html" %}
 
 {% block title %} Register {% endblock title %}
 
-
 {% block content %}
-
-<div class="form-group">
-<form action="{% url 'register' %}" method="POST">
-    {% csrf_token %}
-    {% for fm in form %}
-    {{fm.label_tag}} {{fm}} {{fm.errors|striptags}}<br><br>
-    {% endfor %}
-    <button type='submit' class="btn btn-dark">Sign</button>
-</form>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-header text-center bg-dark text-white">
+                    <h4>Create Account</h4>
+                </div>
+                <div class="card-body">
+                    <form action="{% url 'register' %}" method="POST">
+                        {% csrf_token %}
+                        {% for field in form %}
+                            <div class="form-group">
+                                {{ field.label_tag }}
+                                {{ field }}
+                                {% if field.errors %}
+                                    <small class="text-danger">{{ field.errors|striptags }}</small>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                        <button type="submit" class="btn btn-dark btn-block mt-3">Sign Up</button>
+                    </form>
+                </div>
+                <div class="card-footer text-center">
+                    <small>Already have an account? <a href="{% url 'login' %}">Login here</a></small>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+<style>
+/* Rounded and padded form fields */
+.form-control {
+    border-radius: 0.3rem;
+    padding: 10px;
+}
+
+/* Card shadow and rounding */
+.card {
+    border-radius: 0.5rem;
+}
+
+/* Button style */
+.btn-dark {
+    width: 100%;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-dark:hover {
+    background-color: #343a40;
+    color: #fff;
+}
+
+/* Small spacing for error messages */
+.text-danger {
+    font-size: 0.85rem;
+}
+</style>
 
 {% endblock content %}

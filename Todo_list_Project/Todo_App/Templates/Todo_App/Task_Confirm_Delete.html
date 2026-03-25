@@ -1,6 +1,65 @@
 {% extends 'Todo_App/main.html' %}
 {% block content %}
 
+<style>
+    /* Container for the page */
+    .header-bar {
+        margin: 20px 0;
+        font-size: 1rem;
+    }
+
+    .header-bar a {
+        text-decoration: none;
+        color: #4a90e2;
+        font-weight: bold;
+        transition: color 0.3s ease;
+    }
+
+    .header-bar a:hover {
+        color: #357ab8;
+    }
+
+    /* Card style */
+    .card-body {
+        max-width: 500px;
+        margin: 40px auto;
+        padding: 30px;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        text-align: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card-body p {
+        font-size: 1.1rem;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    /* Button style */
+    .button {
+        background-color: #e74c3c;
+        color: #fff;
+        border: none;
+        padding: 12px 25px;
+        font-size: 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.1s ease;
+    }
+
+    .button:hover {
+        background-color: #c0392b;
+        transform: scale(1.05);
+    }
+
+    /* Bold task name styling */
+    .task-name {
+        color: #e74c3c;
+    }
+</style>
+
 <div class="header-bar">
     <a href="{% url 'tasks' %}">&#8592; Go Back</a>
 </div>
@@ -8,11 +67,9 @@
 <div class="card-body">
     <form method="POST">
         {% csrf_token %}
-        <p>Are your sure you want to delete this task? <b>"{{task}}"</b> </p>
+        <p>Are you sure you want to delete this task? <b class="task-name">"{{ task }}"</b></p>
         <input class="button" type="submit" value="Delete" />
     </form>
 </div>
-
-
 
 {% endblock content %}
