@@ -272,13 +272,7 @@ def checkout(request):
         # ✅ Clear session cart
         request.session['cart'] = {}
 
-        return redirect('order_success')
-
-    return render(request, 'products/checkout.html', {
-        'items': items,
-        'total': total
-    })
-
+    return redirect('order_success')
 
 def order_success(request):
     return render(request, 'products/order_success.html')
