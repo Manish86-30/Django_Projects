@@ -1,0 +1,62 @@
+{% extends "ecom/base.html" %}
+
+
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block title %}Pizza-Hub | Login{% endblock %}
+
+{% block fbgnav %}
+    nav-fbg
+{% endblock %}
+
+
+{% block content %}
+<style>
+    .lr-form {
+    max-width: 420px;
+    margin: 100px auto; /* center + top spacing */
+    padding: 30px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.lrhead {
+    display: block;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.btn {
+    border-radius: 6px;
+}
+</style>
+
+
+<div class="lr-form">
+    <span class="lrhead">Login</span>
+
+    <form action="" method="POST">
+        {% csrf_token %}
+        {{form.as_p}}
+        <input type="submit" value="Submit">
+    </form>
+    <a href="{% url 'password_reset' %}">Forgot Password?</a>
+
+    <p class="text-muted">
+        Need an Account? <a class="ml-2" href="{% url 'register' %}">Sign Up Now</a>
+    </p>
+</div>
+
+{% endblock %}

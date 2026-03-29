@@ -1,0 +1,52 @@
+{% extends "ecom/base.html" %}
+{% load static %}
+
+{% block title %}
+    Pizza-Hub | About
+{% endblock %}
+
+{% block fbgnav %}
+    nav-fbg
+{% endblock %}
+
+{% block css %}
+    <style>
+        .map-responsive{
+            overflow:hidden;
+            margin: 1.5em;
+            padding-bottom:56.25%;
+            position:relative;
+            height:0;
+        }
+        .map-responsive iframe{
+            left:0;
+            top:0;
+            height:100%;
+            width:100%;
+            position:absolute;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+
+<div class="about-jumbo">
+    <h2 class="p2-heading">About Us</h2>
+</div>
+
+<div style="background-color:#fff" id="third-part">
+    <div class="t-left-part">
+        <img src="{% static 'ecom/images/pexels-rodolfo-clix-1596888.jpg' %}" alt="pizza-with-friends">
+    </div>
+    <div class="t-right-part">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed maximus consectetur quam, eget interdum massa tincidunt vel. Sed tempus viverra feugiat. Nam rutrum laoreet suscipit.
+    </div>
+</div>
+
+
+<div class="map-responsive">
+    <iframe src="https://www.google.com/maps?q=Dominos+Pizza+Connaught+Place+Delhi&output=embed" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+</div>
+
+
+{% endblock %}
